@@ -44,6 +44,17 @@ Les paramètres par défaut sont la langue `fr-FR`, la région `FR` et la premi�
 
 Le serveur Express écoute sur le port `3000`. Vite sert l'interface sur le port `5173` et transmet les requêtes `/api` au serveur Express.
 
+## Storybook
+
+Lancez Storybook pour explorer le widget « Films en base » et ses différents états :
+
+```sh
+npm run storybook
+```
+
+Ouvrez [http://localhost:6006](http://localhost:6006). Pour générer une version statique, exécutez
+`npm run build-storybook` ; les fichiers sont créés dans `storybook-static`.
+
 ## Gestion des genres
 
 Initialisez la base puis importez les genres depuis un fichier CSV contenant les colonnes `id` et `name` :
