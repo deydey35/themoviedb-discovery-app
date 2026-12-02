@@ -27,6 +27,7 @@ export type TmdbMovie = {
 export type TmdbMovieDetails = {
   adult: boolean;
   backdrop_path: string | null;
+  budget?: number;
   id: number;
   original_language: string;
   original_title: string;
@@ -34,6 +35,8 @@ export type TmdbMovieDetails = {
   popularity: number;
   poster_path: string | null;
   release_date: string;
+  revenue?: number;
+  runtime?: number | null;
   title: string;
   video: boolean;
   vote_average: number;

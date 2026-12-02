@@ -76,6 +76,17 @@ npx tsx src/back-end/backend-cli.ts --path ./data/custom-movies.sqlite sync-coun
 
 La synchronisation TMDB utilise le jeton du fichier `.env`.
 
+Pour synchroniser une page de films populaires et leurs genres et pays associés :
+
+```sh
+npx tsx src/back-end/backend-cli.ts sync-catalog --page 1
+```
+
+La commande récupère les genres, les pays, puis les détails de chaque film de la
+page demandée. Elle met à jour le catalogue SQLite et enregistre une observation
+des statistiques de chaque film. La page est limitée à un appel par exécution ;
+`--page` permet de synchroniser une autre page.
+
 ## API locale
 
 | Méthode | Route                  | Description                                                       |

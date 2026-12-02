@@ -3,10 +3,12 @@ import { describe, expect, it } from 'vitest';
 import {
   findMovieById,
   listMovies,
+  recordMovieObservations,
   type MovieRecord,
   upsertMovies,
 } from './movie-repository';
 import { initializeSchema } from './schema';
+import type { MovieDetails } from '../types/MoviesTypes';
 
 function createDatabase(): DatabaseSync {
   const database = new DatabaseSync(':memory:');
@@ -24,6 +26,25 @@ function movie(id: number, title: string): MovieRecord {
     original_language: null,
     poster_path: null,
     backdrop_path: null,
+    tagline: null,
+  };
+}
+
+function movieDetails(id: number): MovieDetails {
+  return {
+    id,
+    title: `Movie ${id}`,
+    original_title: `Original ${id}`,
+    overview: 'A summary',
+    release_date: '2024-01-01',
+    original_language: 'en',
+    poster_path: null,
+    backdrop_path: null,
+    popularity: 12.5,
+    vote_average: 7.2,
+    vote_count: 100,
+    genres: [],
+    production_countries: [],
     tagline: null,
   };
 }
@@ -78,6 +99,70 @@ describe('movie repository', () => {
 
     expect(findMovieById(database, 1)?.title).toBe('Last update');
     expect(listMovies(database)).toHaveLength(2);
+    database.close();
+  });
+
+  it('records observations and stores non-positive runtime, budget, and revenue as unknown', () => {
+    const database = createDatabase();
+    const details = {
+      ...movieDetails(42),
+      runtime: null,
+      budget: 0,
+    };
+    upsertMovies(database, [movie(42, 'The Example')]);
+
+    recordMovieObservations(database, [details], '2026-12-01T10:00:00.000Z');
+
+    expect(database.prepare('SELECT * FROM movie_observations').get()).toEqual({
+      film_id: 42,
+      observed_at: '2026-12-01T10:00:00.000Z',
+      popularity: 12.5,
+      vote_average: 7.2,
+      vote_count: 100,
+      runtime: null,
+      budget: null,
+      revenue: null,
+    });
+    database.close();
+  });
+
+  it('updates an observation with the same timestamp and rolls back a failed batch', () => {
+    const database = createDatabase();
+    upsertMovies(database, [movie(42, 'The Example')]);
+    const details = {
+      ...movieDetails(42),
+      runtime: 100,
+      budget: 2000,
+      revenue: 3000,
+    };
+    recordMovieObservations(database, [details], '2026-12-01T10:00:00.000Z');
+    recordMovieObservations(
+      database,
+      [{ ...details, popularity: 20 }],
+      '2026-12-01T10:00:00.000Z',
+    );
+
+    expect(
+      database.prepare('SELECT popularity FROM movie_observations').get(),
+    ).toEqual({ popularity: 20 });
+
+    database.exec(`
+      CREATE TRIGGER reject_observation
+      BEFORE INSERT ON movie_observations
+      BEGIN
+        SELECT RAISE(ABORT, 'observation rejected');
+      END;
+    `);
+    expect(() =>
+      recordMovieObservations(
+        database,
+        [movieDetails(42)],
+        '2026-12-02T10:00:00.000Z',
+      ),
+    ).toThrow('observation rejected');
+    expect(
+      database.prepare('SELECT observed_at FROM movie_observations').all(),
+    ).toEqual([{ observed_at: '2026-12-01T10:00:00.000Z' }]);
     database.close();
   });
 });

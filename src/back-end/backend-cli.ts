@@ -12,6 +12,7 @@ import {
 import { parseCountriesCsv } from './database/country-csv';
 import { fetchTmdbCountries } from './database/tmdb-countries';
 import { openDatabase } from './database/schema';
+import { syncMovieCatalog } from './database/catalog-sync';
 
 export const defaultDatabasePath = './data/movies.sqlite';
 
@@ -116,6 +117,30 @@ export function createCli(): Command {
       console.log(
         `Synchronized ${countries.length} country/countries into ${databasePath}`,
       );
+    });
+
+  program
+    .command('sync-catalog')
+    .description(
+      'Synchronize one page of popular movies, genres, and countries from TMDB',
+    )
+    .option('--page <page>', 'Popular movies page to synchronize', '1')
+    .action(async (options: { page: string }) => {
+      const { tmdbAccessToken } = await import('./utils/config');
+      const databasePath = resolve(program.opts<{ path: string }>().path);
+      const database = openDatabase(databasePath);
+      try {
+        const result = await syncMovieCatalog(
+          database,
+          tmdbAccessToken,
+          Number(options.page),
+        );
+        console.log(
+          `Synchronized ${result.movies} movie(s), ${result.genres} genre(s), and ${result.countries} country/countries from page ${result.page} into ${databasePath}`,
+        );
+      } finally {
+        database.close();
+      }
     });
 
   return program;

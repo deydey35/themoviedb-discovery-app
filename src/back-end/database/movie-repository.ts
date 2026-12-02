@@ -1,4 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
+import type { MovieDetails } from '../types/MoviesTypes';
 
 export interface MovieRecord {
   id: number;
@@ -114,4 +115,50 @@ export function upsertMovies(
     database.exec('ROLLBACK');
     throw error;
   }
+}
+
+export function recordMovieObservations(
+  database: DatabaseSync,
+  movies: Iterable<MovieDetails>,
+  observedAt: string,
+): void {
+  database.exec('BEGIN');
+  try {
+    const statement = database.prepare(`
+      INSERT INTO movie_observations (
+        film_id, observed_at, popularity, vote_average, vote_count,
+        runtime, budget, revenue
+      )
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT (film_id, observed_at) DO UPDATE SET
+        popularity = excluded.popularity,
+        vote_average = excluded.vote_average,
+        vote_count = excluded.vote_count,
+        runtime = excluded.runtime,
+        budget = excluded.budget,
+        revenue = excluded.revenue
+    `);
+
+    for (const movie of movies) {
+      statement.run(
+        movie.id,
+        observedAt,
+        movie.popularity,
+        movie.vote_average,
+        movie.vote_count,
+        positiveOrNull(movie.runtime),
+        positiveOrNull(movie.budget),
+        positiveOrNull(movie.revenue),
+      );
+    }
+
+    database.exec('COMMIT');
+  } catch (error) {
+    database.exec('ROLLBACK');
+    throw error;
+  }
+}
+
+function positiveOrNull(value: number | null | undefined): number | null {
+  return value !== undefined && value !== null && value > 0 ? value : null;
 }

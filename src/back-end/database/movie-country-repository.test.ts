@@ -16,6 +16,7 @@ function createMovie(
     original_language: 'en',
     poster_path: null,
     backdrop_path: null,
+    popularity: 12,
     vote_average: 7,
     vote_count: 10,
     genres: [],
