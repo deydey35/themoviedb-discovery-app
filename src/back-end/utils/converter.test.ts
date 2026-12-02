@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { toSupportedMovie, toSupportedMovieDetails } from './converter';
-import type { TmdbMovie, TmdbMovieDetails } from './types/MoviesTypes';
+import type { TmdbMovie, TmdbMovieDetails } from '../types/MoviesTypes';
 
 // Mock TMDB movie object for testing.
 const mockTmdbMovie: TmdbMovie = {
@@ -24,6 +24,7 @@ const mockTmdbMovie: TmdbMovie = {
 const mockTmdbMovieDetails: TmdbMovieDetails = {
   adult: false,
   backdrop_path: '/path/to/backdrop.jpg',
+  budget: 100000,
   genres: [
     { id: 28, name: 'Action' },
     { id: 12, name: 'Adventure' },
@@ -39,6 +40,8 @@ const mockTmdbMovieDetails: TmdbMovieDetails = {
     { id: 1, name: 'Company 1', logo_path: null, origin_country: 'US' },
   ],
   release_date: '2023-01-01',
+  revenue: 200000,
+  runtime: 107,
   tagline: 'This is a tagline.',
   title: 'Title',
   video: false,

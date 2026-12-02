@@ -1,0 +1,38 @@
+.movie-count-widget {
+  width: min(100%, 22rem);
+  min-height: 10rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line, #cbd8e4);
+  border-radius: 14px;
+  background: var(--surface, #fdfcf9);
+  color: var(--page-foreground, #1c2238);
+  box-shadow: 0 8px 18px rgb(41 69 99 / 9%);
+}
+
+.movie-count-widget__title {
+  margin: 0 0 1.25rem;
+  color: var(--heading, #102f4c);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.movie-count-widget__count {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.movie-count-widget__message {
+  margin: 0;
+  color: var(--text-muted, #4b5c7d);
+  line-height: 1.5;
+}
+
+.movie-count-widget--success .movie-count-widget__message {
+  margin-top: 0.5rem;
+}
+
+.movie-count-widget--error .movie-count-widget__message {
+  color: #a32020;
+}

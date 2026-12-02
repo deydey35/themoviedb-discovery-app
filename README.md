@@ -44,6 +44,17 @@ Les paramètres par défaut sont la langue `fr-FR`, la région `FR` et la premi�
 
 Le serveur Express écoute sur le port `3000`. Vite sert l'interface sur le port `5173` et transmet les requêtes `/api` au serveur Express.
 
+## Storybook
+
+Lancez Storybook pour explorer le widget « Films en base » et ses différents états :
+
+```sh
+npm run storybook
+```
+
+Ouvrez [http://localhost:6006](http://localhost:6006). Pour générer une version statique, exécutez
+`npm run build-storybook` ; les fichiers sont créés dans `storybook-static`.
+
 ## Gestion des genres
 
 Initialisez la base puis importez les genres depuis un fichier CSV contenant les colonnes `id` et `name` :
@@ -76,19 +87,40 @@ npx tsx src/back-end/backend-cli.ts --path ./data/custom-movies.sqlite sync-coun
 
 La synchronisation TMDB utilise le jeton du fichier `.env`.
 
+Pour synchroniser une page de films populaires et leurs genres et pays associés :
+
+```sh
+npx tsx src/back-end/backend-cli.ts sync-catalog --page 1
+```
+
+La commande récupère les genres, les pays, puis les détails de chaque film de la
+page demandée. Elle met à jour le catalogue SQLite et enregistre une observation
+des statistiques de chaque film. La page est limitée à un appel par exécution ;
+`--page` permet de synchroniser une autre page.
+
 ## API locale
 
-| Méthode | Route                 | Description                                                       |
-| ------- | --------------------- | ----------------------------------------------------------------- |
-| `GET`   | `/api/health`         | Vérifie que le serveur répond.                                    |
-| `GET`   | `/api/movies/popular` | Renvoie les films populaires.                                     |
-| `GET`   | `/api/movies/:id`     | Renvoie les détails du film correspondant à son identifiant TMDB. |
+| Méthode | Route                  | Description                                                       |
+| ------- | ---------------------- | ----------------------------------------------------------------- |
+| `GET`   | `/api/health`          | Vérifie que le serveur répond.                                    |
+| `GET`   | `/api/discover/movies` | Recherche une page de films TMDB par année de sortie principale.  |
+| `GET`   | `/api/movies/popular`  | Renvoie les films populaires.                                     |
+| `GET`   | `/api/movies/:id`      | Renvoie les détails du film correspondant à son identifiant TMDB. |
 
 Les routes des films acceptent les paramètres `language`, `page` et `region`. Exemple :
 
 ```text
 /api/movies/popular?language=fr-FR&page=1&region=FR
 ```
+
+La route Discover exige une année `year` composée de quatre chiffres entre `1000` et `9999`. Elle accepte également `language`, `page` et `region`, avec les valeurs par défaut `fr-FR`, `1` et `FR` :
+
+```text
+/api/discover/movies?year=2020
+/api/discover/movies?year=2020&language=en-US&page=2&region=US
+```
+
+Chaque appel Discover récupère uniquement la page demandée ; utilisez `page` pour parcourir les résultats. Les films sont convertis au format de l’application, sans les champs `adult` et `video`. Une année absente ou invalide renvoie HTTP `400` sans appeler TMDB. Les erreurs HTTP, réseau ou JSON de TMDB sont journalisées côté serveur et renvoient HTTP `500` avec `Failed to discover movies`.
 
 ## Vérifications
 

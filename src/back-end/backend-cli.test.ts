@@ -207,6 +207,99 @@ describe('backend CLI', () => {
     rmSync(directory, { recursive: true, force: true });
   });
 
+  it('synchronizes one popular movie page and its references from TMDB', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'movies-cli-'));
+    const databasePath = join(directory, 'custom.sqlite');
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    vi.stubEnv('TMDB_ACCESS_TOKEN', 'test-access-token');
+    const fetchMock = vi.fn((input: string | URL) => {
+      const url = String(input);
+      if (url.includes('/genre/movie/list')) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: async () => ({ genres: [{ id: 18, name: 'Drame' }] }),
+        });
+      }
+      if (url.includes('/configuration/countries')) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: async () => [{ iso_3166_1: 'FR', english_name: 'France' }],
+        });
+      }
+      if (url.includes('/movie/popular')) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: async () => ({
+            page: 2,
+            results: [{ id: 42 }],
+            total_pages: 2,
+            total_results: 21,
+          }),
+        });
+      }
+      if (url.includes('/movie/42')) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: async () => ({
+            adult: false,
+            backdrop_path: null,
+            budget: 1000,
+            genres: [{ id: 18, name: 'Drame' }],
+            id: 42,
+            original_language: 'fr',
+            original_title: 'Film original',
+            overview: 'Résumé',
+            popularity: 12.5,
+            poster_path: null,
+            production_companies: [],
+            production_countries: [{ iso_3166_1: 'FR', name: 'France' }],
+            release_date: '2024-01-02',
+            revenue: 2000,
+            runtime: 107,
+            tagline: null,
+            title: 'Film',
+            video: false,
+            vote_average: 7.5,
+            vote_count: 40,
+          }),
+        });
+      }
+      throw new Error(`Unexpected TMDB URL: ${url}`);
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await runCli([
+      'node',
+      'backend-cli',
+      '--path',
+      databasePath,
+      'sync-catalog',
+      '--page',
+      '2',
+    ]);
+
+    const database = new DatabaseSync(databasePath);
+    expect(database.prepare('SELECT id, title FROM films').all()).toEqual([
+      { id: 42, title: 'Film' },
+    ]);
+    expect(database.prepare('SELECT id, name FROM genres').all()).toEqual([
+      { id: 18, name: 'Drame' },
+    ]);
+    expect(database.prepare('SELECT code, name FROM countries').all()).toEqual([
+      { code: 'FR', name: 'France' },
+    ]);
+    expect(log).toHaveBeenCalledWith(
+      `Synchronized 1 movie(s), 1 genre(s), and 1 country/countries from page 2 into ${databasePath}`,
+    );
+    database.close();
+    log.mockRestore();
+    rmSync(directory, { recursive: true, force: true });
+  });
+
   it('cleans only genres without a movie association', async () => {
     const directory = mkdtempSync(join(tmpdir(), 'movies-cli-'));
     const databasePath = join(directory, 'custom.sqlite');
