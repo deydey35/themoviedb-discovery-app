@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import MostProfitableMovieWidget from './MostProfitableMovieWidget';
 
@@ -37,7 +37,7 @@ describe('MostProfitableMovieWidget', () => {
     ).toBeTruthy();
     expect(screen.getByText('Le Retour du roi')).toBeTruthy();
     expect(screen.getByText('2003')).toBeTruthy();
-    expect(screen.getByText('69 667,36')).toBeTruthy();
+    expect(screen.getByText(/69\s667,36/)).toBeTruthy();
     expect(screen.getByText('%')).toBeTruthy();
   });
 
@@ -67,6 +67,56 @@ describe('MostProfitableMovieWidget', () => {
     expect(screen.getByText('Année inconnue')).toBeTruthy();
     expect(screen.getByText('ROI inconnu')).toBeTruthy();
     expect(screen.queryByText('0,00')).toBeNull();
+  });
+
+  // Invalid non-finite values are treated as unknown, not displayed as numbers.
+  it('does not display a non-finite ROI value', () => {
+    // Arrange: provide a selected movie with an invalid ROI value.
+    const props = {
+      status: 'success',
+      movie: {
+        title: 'Film avec ROI invalide',
+        release_date: '2022-01-01',
+        poster_path: null,
+        roiPercentage: Number.NaN,
+      },
+    } as const;
+
+    // Act: render the widget.
+    render(<MostProfitableMovieWidget {...props} />);
+
+    // Assert: the invalid value uses the unknown state rather than NaN.
+    expect(screen.getByText('ROI inconnu')).toBeTruthy();
+    expect(screen.queryByText('NaN')).toBeNull();
+  });
+
+  // A poster that fails to load is replaced by an accessible fallback.
+  it('replaces an unavailable poster after an image loading failure', () => {
+    // Arrange: provide a movie with a poster URL.
+    const props = {
+      status: 'success',
+      movie: {
+        title: 'Film avec affiche en erreur',
+        release_date: '2020-03-04',
+        poster_path: '/unavailable.jpg',
+        roiPercentage: 10,
+      },
+    } as const;
+    render(<MostProfitableMovieWidget {...props} />);
+
+    // Act: simulate the browser reporting a poster loading error.
+    fireEvent.error(
+      screen.getByRole('img', {
+        name: 'Affiche de Film avec affiche en erreur',
+      }),
+    );
+
+    // Assert: the image is replaced with an accessible placeholder.
+    expect(
+      screen.getByRole('img', {
+        name: 'Affiche indisponible pour Film avec affiche en erreur',
+      }),
+    ).toBeTruthy();
   });
 
   // No eligible movie is distinct from a movie whose ROI is unknown.
@@ -103,16 +153,26 @@ describe('MostProfitableMovieWidget', () => {
   });
 
   // A failed request is exposed as an accessible alert.
-  it('renders the error state', () => {
-    // Arrange: prepare the error state.
-    const props = { status: 'error' } as const;
+  it('renders default and custom error messages', () => {
+    // Arrange: prepare the default and custom error states.
+    const defaultError = { status: 'error' } as const;
+    const customError = {
+      status: 'error',
+      message: 'Le classement de rentabilité est indisponible.',
+    } as const;
 
-    // Act: render the widget.
-    render(<MostProfitableMovieWidget {...props} />);
+    // Act: render each error state.
+    const { unmount } = render(<MostProfitableMovieWidget {...defaultError} />);
+    const defaultMessage = screen.getByRole('alert').textContent;
+    unmount();
+    render(<MostProfitableMovieWidget {...customError} />);
 
-    // Assert: the default error is announced to assistive technology.
-    expect(screen.getByRole('alert').textContent).toBe(
+    // Assert: both messages are announced to assistive technology.
+    expect(defaultMessage).toBe(
       'Impossible de charger le film le plus rentable.',
+    );
+    expect(screen.getByRole('alert').textContent).toBe(
+      'Le classement de rentabilité est indisponible.',
     );
   });
 });

@@ -83,8 +83,7 @@
   line-height: 1.5;
 }
 
-.most-profitable-movie-widget--error
-  .most-profitable-movie-widget__message {
+.most-profitable-movie-widget--error .most-profitable-movie-widget__message {
   color: #a32020;
 }
 
