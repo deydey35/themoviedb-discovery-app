@@ -1,4 +1,5 @@
 import express from 'express';
+import { registerDashboardApi } from './api/dashboard-api';
 import { registerHealthApi } from './api/health-api';
 import { registerMoviesApi } from './api/movies-api';
 import { openDatabase } from './database/schema';
@@ -12,6 +13,7 @@ const database = openDatabase(
 // Register API routes from dedicated modules
 registerHealthApi(app);
 registerMoviesApi(app, database);
+registerDashboardApi(app, database);
 
 // Start the server and listen on the specified port
 const port: number = 3000;

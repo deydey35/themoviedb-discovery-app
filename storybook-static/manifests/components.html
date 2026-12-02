@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/1 API error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">1/1 info</a><span class="filter-pill ok" aria-disabled="true">4 stories ok</span></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/2 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">2/2 infos</a><span class="filter-pill ok" aria-disabled="true">8 stories ok</span></div>
   </div>
 </header>
 <main>
@@ -637,6 +637,134 @@
     <div class="grid" role="list">
       
 <article
+  id="dashboard-durée-moyenne"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="AverageDurationWidget">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> AverageDurationWidget</h2>
+      <div class="badges">
+        <label for="c-0-dashboard-dur-e-moyenne-err" class="badge err as-toggle">API error</label>
+        <label for="c-0-dashboard-dur-e-moyenne-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-dashboard-dur-e-moyenne-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/front-end/components/AverageDurationWidget/AverageDurationWidget.stories.tsx">dashboard-durée-moyenne · ./src/front-end/components/AverageDurationWidget/AverageDurationWidget.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-0-dashboard-dur-e-moyenne-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-0-dashboard-dur-e-moyenne-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-dashboard-dur-e-moyenne-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.
+
+If package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook&#39;s peer dependency. Add `typescript@^6` to the devDependencies in package.json.
+
+If your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:
+
+  &quot;@typescript/native&quot;: &quot;npm:typescript@^7.0.2&quot;,
+  &quot;typescript&quot;: &quot;npm:@typescript/typescript6@^6.0.2&quot;
+
+`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.
+
+Then install dependencies and restart Storybook.
+
+More info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AverageDurationWidget } from 'themoviedb-discovery-app-demo-2';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Available</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Available = () =&gt; (
+  &lt;AverageDurationWidget status=&quot;success&quot; averageDurationMinutes={107} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; &lt;AverageDurationWidget status=&quot;loading&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Empty = () =&gt; &lt;AverageDurationWidget status=&quot;empty&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Error = () =&gt; &lt;AverageDurationWidget status=&quot;error&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="dashboard-films-en-base"
   class="card 
   has-error
@@ -651,9 +779,9 @@
     <div class="title">
       <h2><span class="status-dot dot-err"></span> MovieCountWidget</h2>
       <div class="badges">
-        <label for="c-0-dashboard-films-en-base-err" class="badge err as-toggle">API error</label>
-        <label for="c-0-dashboard-films-en-base-info" class="badge info as-toggle">1 info</label>
-        <label for="c-0-dashboard-films-en-base-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-1-dashboard-films-en-base-err" class="badge err as-toggle">API error</label>
+        <label for="c-1-dashboard-films-en-base-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-dashboard-films-en-base-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -665,9 +793,9 @@
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-0-dashboard-films-en-base-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-0-dashboard-films-en-base-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-0-dashboard-films-en-base-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-1-dashboard-films-en-base-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-1-dashboard-films-en-base-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-dashboard-films-en-base-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -769,9 +897,137 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
           <label for="sb-core-common-0034-typescriptwithoutcompilerapierror--toggle" class="group-header">
             <span class="caret">▸</span>
             <span class="group-title">SB_CORE-COMMON_0034 (TypeScriptWithoutCompilerApiError)</span>
-            <span class="group-count">1</span>
+            <span class="group-count">2</span>
           </label>
           <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="AverageDurationWidget">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> AverageDurationWidget</h2>
+      <div class="badges">
+        <label for="c-error-0-dashboard-dur-e-moyenne-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-dashboard-dur-e-moyenne-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-dashboard-dur-e-moyenne-stories" class="badge ok as-toggle">4 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/front-end/components/AverageDurationWidget/AverageDurationWidget.stories.tsx">dashboard-durée-moyenne · ./src/front-end/components/AverageDurationWidget/AverageDurationWidget.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-dashboard-dur-e-moyenne-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-dashboard-dur-e-moyenne-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-dashboard-dur-e-moyenne-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>Storybook found TypeScript 7.0.2 as the `typescript` package. TypeScript 7 does not include the compiler API that Storybook uses to read your component types for Controls and the Docs args table.
+
+If package.json has no `typescript` entry, your package manager installed TypeScript 7 for Storybook&#39;s peer dependency. Add `typescript@^6` to the devDependencies in package.json.
+
+If your project uses TypeScript 7, install TypeScript 7 and TypeScript 6 side by side. In package.json, replace the `typescript` entry in devDependencies with these two entries:
+
+  &quot;@typescript/native&quot;: &quot;npm:typescript@^7.0.2&quot;,
+  &quot;typescript&quot;: &quot;npm:@typescript/typescript6@^6.0.2&quot;
+
+`tsc` stays on TypeScript 7, and the `typescript` package is TypeScript 6. Both entries are necessary.
+
+Then install dependencies and restart Storybook.
+
+More info: https://storybook.js.org/docs/configure/integration/typescript?ref=error#typescript-7
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AverageDurationWidget } from 'themoviedb-discovery-app-demo-2';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Available</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Available = () =&gt; (
+  &lt;AverageDurationWidget status=&quot;success&quot; averageDurationMinutes={107} /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Loading = () =&gt; &lt;AverageDurationWidget status=&quot;loading&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Empty</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Empty = () =&gt; &lt;AverageDurationWidget status=&quot;empty&quot; /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Error</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Error = () =&gt; &lt;AverageDurationWidget status=&quot;error&quot; /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
 <article
   
   class="card 
@@ -787,9 +1043,9 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
     <div class="title">
       <h2><span class="status-dot dot-err"></span> MovieCountWidget</h2>
       <div class="badges">
-        <label for="c-error-0-dashboard-films-en-base-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-0-dashboard-films-en-base-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-0-dashboard-films-en-base-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-error-1-dashboard-films-en-base-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-1-dashboard-films-en-base-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-1-dashboard-films-en-base-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -801,9 +1057,9 @@ More info: https://storybook.js.org/docs/configure/integration/typescript?ref=er
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-0-dashboard-films-en-base-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-0-dashboard-films-en-base-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-0-dashboard-films-en-base-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-1-dashboard-films-en-base-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-1-dashboard-films-en-base-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-1-dashboard-films-en-base-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   

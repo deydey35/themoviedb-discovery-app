@@ -1,0 +1,94 @@
+.top-rated-movie-widget {
+  width: min(100%, 34rem);
+  padding: 1.5rem;
+  border: 1px solid var(--line, #cbd8e4);
+  border-radius: 14px;
+  background: var(--surface, #fdfcf9);
+  color: var(--page-foreground, #1c2238);
+  box-shadow: 0 8px 18px rgb(41 69 99 / 9%);
+}
+
+.top-rated-movie-widget__heading {
+  margin: 0 0 1.25rem;
+  color: var(--heading, #102f4c);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.top-rated-movie {
+  display: grid;
+  grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.top-rated-movie__poster {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  place-items: center;
+  border-radius: 8px;
+  background: #d8e0e6;
+  object-fit: cover;
+}
+
+.top-rated-movie__poster--fallback {
+  padding: 0.5rem;
+  background: linear-gradient(145deg, #26354e, #8393a8);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.top-rated-movie__details {
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+.top-rated-movie__title {
+  margin: 0 0 0.65rem;
+  color: var(--heading, #102f4c);
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.top-rated-movie__year {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted, #4b5c7d);
+}
+
+.top-rated-movie__rating {
+  display: inline-block;
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line, #cbd8e4);
+  border-radius: 999px;
+  background: var(--surface-muted, rgb(255 255 255 / 58%));
+  color: var(--ink-strong, #163854);
+  font-weight: 700;
+}
+
+.top-rated-movie-widget__message {
+  margin: 0;
+  color: var(--text-muted, #4b5c7d);
+  line-height: 1.5;
+}
+
+.top-rated-movie-widget--error .top-rated-movie-widget__message {
+  color: #a32020;
+}
+
+@media (max-width: 480px) {
+  .top-rated-movie-widget {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .top-rated-movie {
+    grid-template-columns: minmax(4.5rem, 6rem) minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+}
