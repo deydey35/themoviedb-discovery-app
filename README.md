@@ -6,6 +6,7 @@ Application web de découverte de films qui s'appuie sur l'API de [The Movie Dat
 
 - Liste des films populaires, avec pagination et paramètres de langue et de région.
 - Fiche détaillée pour chaque film.
+- Tableau de bord des métriques du catalogue local synchronisé.
 - Pages « À propos » et « Page introuvable ».
 - Thème clair ou sombre, conservé dans le navigateur.
 - API Express intermédiaire pour appeler TMDB sans exposer le jeton dans le navigateur.
@@ -106,6 +107,7 @@ des statistiques de chaque film. La page est limitée à un appel par exécution
 | `GET`   | `/api/discover/movies` | Recherche une page de films TMDB par année de sortie principale.  |
 | `GET`   | `/api/movies/popular`  | Renvoie les films populaires.                                     |
 | `GET`   | `/api/movies/:id`      | Renvoie les détails du film correspondant à son identifiant TMDB. |
+| `GET`   | `/api/dashboard`       | Renvoie les métriques du catalogue SQLite local.                   |
 
 Les routes des films acceptent les paramètres `language`, `page` et `region`. Exemple :
 

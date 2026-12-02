@@ -28,6 +28,22 @@ describe('AverageDurationWidget', () => {
     expect(screen.getByText('min')).toBeTruthy();
   });
 
+  // Fractional values use French decimal punctuation on the dashboard.
+  it('formats a fractional average using French number conventions', () => {
+    // Arrange: provide an average containing a fractional minute.
+    const props = {
+      status: 'success',
+      averageDurationMinutes: 98.5,
+    } as const;
+
+    // Act: render the widget.
+    render(<AverageDurationWidget {...props} />);
+
+    // Assert: the fraction is localized without changing the displayed unit.
+    expect(screen.getByText('98,5')).toBeTruthy();
+    expect(screen.getByText('min')).toBeTruthy();
+  });
+
   // Loading announces progress and marks the widget as busy.
   it('renders the loading state', () => {
     // Arrange: prepare the loading widget.

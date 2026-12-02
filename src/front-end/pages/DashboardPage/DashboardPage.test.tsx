@@ -51,11 +51,12 @@ describe('DashboardPage', () => {
 
     expect(screen.getAllByRole('status')).toHaveLength(5);
     expect(
-      await screen.findByRole('heading', {
+      screen.getByRole('heading', {
         level: 1,
         name: 'Tableau de bord des films',
       }),
     ).toBeTruthy();
+    await screen.findByText('98,5');
 
     // Assert: all five widgets display the values from the same API response.
     expect(fetchMock).toHaveBeenCalledWith('/api/dashboard');
