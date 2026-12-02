@@ -33,7 +33,8 @@ describe('TopRatedMovieWidget', () => {
       }),
     ).toBeTruthy();
     expect(
-      screen.getByRole('img', { name: 'Affiche de Le Voyage extraordinaire' })
+      screen
+        .getByRole('img', { name: 'Affiche de Le Voyage extraordinaire' })
         .getAttribute('src'),
     ).toBe('https://image.tmdb.org/t/p/w185/example-poster.jpg');
     expect(
@@ -157,9 +158,7 @@ describe('TopRatedMovieWidget', () => {
     render(<TopRatedMovieWidget {...customError} />);
 
     // Assert: both accessible error messages are displayed.
-    expect(defaultMessage).toBe(
-      'Impossible de charger le film le mieux noté.',
-    );
+    expect(defaultMessage).toBe('Impossible de charger le film le mieux noté.');
     expect(screen.getByRole('alert').textContent).toBe(
       'Le classement est indisponible.',
     );

@@ -72,9 +72,7 @@ function TopRatedMovieCard({ movie }: { movie: TopRatedMovie }) {
   );
 }
 
-export default function TopRatedMovieWidget(
-  props: TopRatedMovieWidgetProps,
-) {
+export default function TopRatedMovieWidget(props: TopRatedMovieWidgetProps) {
   const content =
     props.status === 'loading' ? (
       <p className="top-rated-movie-widget__message" role="status">
