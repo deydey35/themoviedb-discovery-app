@@ -1,0 +1,57 @@
+.dominant-genre-widget {
+  width: min(100%, 22rem);
+  min-height: 10rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line, #cbd8e4);
+  border-radius: 14px;
+  background: var(--surface, #fdfcf9);
+  color: var(--page-foreground, #1c2238);
+  box-shadow: 0 8px 18px rgb(41 69 99 / 9%);
+}
+
+.dominant-genre-widget__title {
+  margin: 0 0 1.25rem;
+  color: var(--heading, #102f4c);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.dominant-genre-widget__genre {
+  margin: 0 0 0.75rem;
+  color: var(--heading, #102f4c);
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.dominant-genre-widget__count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: clamp(1.75rem, 8vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.dominant-genre-widget__unit {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.dominant-genre-widget__message {
+  margin: 0;
+  color: var(--text-muted, #4b5c7d);
+  line-height: 1.5;
+}
+
+.dominant-genre-widget--error .dominant-genre-widget__message {
+  color: #a32020;
+}
+
+@media (max-width: 480px) {
+  .dominant-genre-widget {
+    padding: 1.125rem;
+    border-radius: 12px;
+  }
+}
