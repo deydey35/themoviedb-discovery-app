@@ -83,5 +83,9 @@ describe('back-end server routes', () => {
     it('registers the /api/movies/:id route', () => {
       expect(routeHandlers.has('/api/movies/:id')).toBe(true);
     });
+
+    it('registers the /api/dashboard route', () => {
+      expect(routeHandlers.has('/api/dashboard')).toBe(true);
+    });
   });
 });
