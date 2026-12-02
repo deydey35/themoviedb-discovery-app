@@ -17,9 +17,7 @@ export type DominantGenreWidgetProps =
       message?: string;
     };
 
-export default function DominantGenreWidget(
-  props: DominantGenreWidgetProps,
-) {
+export default function DominantGenreWidget(props: DominantGenreWidgetProps) {
   const content =
     props.status === 'loading' ? (
       <p className="dominant-genre-widget__message" role="status">

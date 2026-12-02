@@ -47,7 +47,9 @@ describe('DominantGenreWidget', () => {
     render(<DominantGenreWidget {...props} />);
 
     // Assert: the complete genre name is available to the user.
-    expect(screen.getByRole('heading', { name: genreName, level: 3 })).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { name: genreName, level: 3 }),
+    ).toBeTruthy();
   });
 
   // Missing genre data does not produce a made-up genre or count.
