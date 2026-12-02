@@ -42,7 +42,7 @@ function movieDetails(
     title: `Film ${id}`,
     original_title: `Film original ${id}`,
     overview: null,
-    release_date: null,
+    release_date: '2024-01-01',
     original_language: null,
     poster_path: null,
     backdrop_path: null,

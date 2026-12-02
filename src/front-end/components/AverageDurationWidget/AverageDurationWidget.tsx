@@ -18,6 +18,12 @@ export type AverageDurationWidgetProps =
 export default function AverageDurationWidget(
   props: AverageDurationWidgetProps,
 ) {
+  const formattedDuration =
+    props.status === 'success'
+      ? new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(
+          props.averageDurationMinutes,
+        )
+      : null;
   const content =
     props.status === 'loading' ? (
       <p className="average-duration-widget__message" role="status">
@@ -25,7 +31,7 @@ export default function AverageDurationWidget(
       </p>
     ) : props.status === 'success' ? (
       <p className="average-duration-widget__value">
-        <span>{props.averageDurationMinutes}</span>
+        <span>{formattedDuration}</span>
         <span className="average-duration-widget__unit">min</span>
       </p>
     ) : props.status === 'empty' ? (
