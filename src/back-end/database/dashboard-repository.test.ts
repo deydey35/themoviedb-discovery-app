@@ -184,6 +184,8 @@ describe('dashboard repository', () => {
           poster_path: null,
           vote_average: 8,
         },
+        { genre_count: 0 },
+        undefined,
       ],
       [
         { movie_count: 1 },
@@ -194,6 +196,8 @@ describe('dashboard repository', () => {
           poster_path: null,
           vote_average: 8,
         },
+        { genre_count: 0 },
+        undefined,
       ],
       [
         { movie_count: 1 },
@@ -204,6 +208,8 @@ describe('dashboard repository', () => {
           poster_path: 4,
           vote_average: 8,
         },
+        { genre_count: 0 },
+        undefined,
       ],
       [
         { movie_count: 1 },
@@ -214,6 +220,8 @@ describe('dashboard repository', () => {
           poster_path: null,
           vote_average: '8',
         },
+        { genre_count: 0 },
+        undefined,
       ],
       [
         { movie_count: 1 },
