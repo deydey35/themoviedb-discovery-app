@@ -55,7 +55,7 @@ describe('TopRatedMovieWidget', () => {
       movie: {
         title:
           'Un titre particulièrement long qui doit rester lisible sur petit écran',
-        release_date: '',
+        release_date: null,
         vote_average: 8.7,
         poster_path: null,
       },
