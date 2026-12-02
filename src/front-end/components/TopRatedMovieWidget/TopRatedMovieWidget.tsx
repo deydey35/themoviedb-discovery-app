@@ -5,8 +5,10 @@ import './TopRatedMovieWidget.css';
 /** Movie fields needed to display the top-rated film. */
 export type TopRatedMovie = Pick<
   Movie,
-  'title' | 'release_date' | 'vote_average'
+  'title' | 'vote_average'
 > & {
+  /** Release date, or null when TMDB has no known date. */
+  release_date: string | null;
   /** TMDB poster path, or null when no poster is available. */
   poster_path: string | null;
 };
@@ -31,7 +33,7 @@ function TopRatedMovieCard({ movie }: { movie: TopRatedMovie }) {
   const posterUrl = movie.poster_path
     ? `https://image.tmdb.org/t/p/w185${movie.poster_path}`
     : null;
-  const yearCandidate = movie.release_date.slice(0, 4);
+  const yearCandidate = movie.release_date?.slice(0, 4) ?? '';
   const releaseYear = /^\d{4}$/.test(yearCandidate)
     ? yearCandidate
     : 'Année inconnue';
