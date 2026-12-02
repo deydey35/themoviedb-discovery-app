@@ -78,17 +78,27 @@ La synchronisation TMDB utilise le jeton du fichier `.env`.
 
 ## API locale
 
-| Méthode | Route                 | Description                                                       |
-| ------- | --------------------- | ----------------------------------------------------------------- |
-| `GET`   | `/api/health`         | Vérifie que le serveur répond.                                    |
-| `GET`   | `/api/movies/popular` | Renvoie les films populaires.                                     |
-| `GET`   | `/api/movies/:id`     | Renvoie les détails du film correspondant à son identifiant TMDB. |
+| Méthode | Route                  | Description                                                       |
+| ------- | ---------------------- | ----------------------------------------------------------------- |
+| `GET`   | `/api/health`          | Vérifie que le serveur répond.                                    |
+| `GET`   | `/api/discover/movies` | Recherche une page de films TMDB par année de sortie principale.  |
+| `GET`   | `/api/movies/popular`  | Renvoie les films populaires.                                     |
+| `GET`   | `/api/movies/:id`      | Renvoie les détails du film correspondant à son identifiant TMDB. |
 
 Les routes des films acceptent les paramètres `language`, `page` et `region`. Exemple :
 
 ```text
 /api/movies/popular?language=fr-FR&page=1&region=FR
 ```
+
+La route Discover exige une année `year` composée de quatre chiffres entre `1000` et `9999`. Elle accepte également `language`, `page` et `region`, avec les valeurs par défaut `fr-FR`, `1` et `FR` :
+
+```text
+/api/discover/movies?year=2020
+/api/discover/movies?year=2020&language=en-US&page=2&region=US
+```
+
+Chaque appel Discover récupère uniquement la page demandée ; utilisez `page` pour parcourir les résultats. Les films sont convertis au format de l’application, sans les champs `adult` et `video`. Une année absente ou invalide renvoie HTTP `400` sans appeler TMDB. Les erreurs HTTP, réseau ou JSON de TMDB sont journalisées côté serveur et renvoient HTTP `500` avec `Failed to discover movies`.
 
 ## Vérifications
 
