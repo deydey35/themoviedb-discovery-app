@@ -102,6 +102,49 @@ describe('movie repository', () => {
     database.close();
   });
 
+  it('rejects malformed rows and rolls back an invalid movie batch', () => {
+    const database = new DatabaseSync(':memory:');
+    database.exec(`
+      CREATE TABLE films (
+        id,
+        title,
+        original_title,
+        overview,
+        release_date,
+        original_language,
+        poster_path,
+        backdrop_path,
+        tagline
+      );
+      INSERT INTO films (id, title, original_title)
+      VALUES (1, 42, 'Original');
+    `);
+
+    expect(() => findMovieById(database, 1)).toThrow('Invalid movie row');
+    database.exec(`
+      DELETE FROM films;
+      INSERT INTO films (id, title, original_title, overview)
+      VALUES (1, 'Title', 'Original', 42);
+    `);
+    expect(() => listMovies(database)).toThrow('Invalid movie row: overview');
+    database.close();
+
+    const transactionalDatabase = createDatabase();
+    transactionalDatabase.exec(`
+      CREATE TRIGGER reject_movie
+      BEFORE INSERT ON films
+      WHEN NEW.id = 2
+      BEGIN
+        SELECT RAISE(ABORT, 'movie rejected');
+      END;
+    `);
+    expect(() =>
+      upsertMovies(transactionalDatabase, [movie(1, 'One'), movie(2, 'Two')]),
+    ).toThrow('movie rejected');
+    expect(listMovies(transactionalDatabase)).toEqual([]);
+    transactionalDatabase.close();
+  });
+
   it('records observations and stores non-positive runtime, budget, and revenue as unknown', () => {
     const database = createDatabase();
     const details = {
