@@ -60,10 +60,12 @@ describe('DashboardPage', () => {
 
     // Assert: all five widgets display the values from the same API response.
     expect(fetchMock).toHaveBeenCalledWith('/api/dashboard');
-    expect(screen.getByRole('region', { name: 'Indicateurs du catalogue' }))
-      .toBeTruthy();
-    expect(screen.getByRole('article', { name: 'Films en base' }).textContent)
-      .toContain('2');
+    expect(
+      screen.getByRole('region', { name: 'Indicateurs du catalogue' }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('article', { name: 'Films en base' }).textContent,
+    ).toContain('2');
     expect(screen.getByText('98,5')).toBeTruthy();
     expect(screen.getByText('Film mieux noté')).toBeTruthy();
     expect(screen.getByText('Drame')).toBeTruthy();
@@ -86,10 +88,12 @@ describe('DashboardPage', () => {
     await screen.findByText('films disponibles');
 
     // Assert: zeroes are shown only for valid counts; missing metrics stay empty.
-    expect(screen.getByRole('article', { name: 'Films en base' }).textContent)
-      .toContain('0');
-    expect(screen.getByRole('article', { name: 'Genres représentés' }).textContent)
-      .toContain('0');
+    expect(
+      screen.getByRole('article', { name: 'Films en base' }).textContent,
+    ).toContain('0');
+    expect(
+      screen.getByRole('article', { name: 'Genres représentés' }).textContent,
+    ).toContain('0');
     expect(screen.getByText('Aucune durée de film disponible.')).toBeTruthy();
     expect(screen.getByText('Aucun film noté disponible.')).toBeTruthy();
     expect(screen.getByText('Aucun genre connu.')).toBeTruthy();

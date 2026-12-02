@@ -107,7 +107,7 @@ des statistiques de chaque film. La page est limitée à un appel par exécution
 | `GET`   | `/api/discover/movies` | Recherche une page de films TMDB par année de sortie principale.  |
 | `GET`   | `/api/movies/popular`  | Renvoie les films populaires.                                     |
 | `GET`   | `/api/movies/:id`      | Renvoie les détails du film correspondant à son identifiant TMDB. |
-| `GET`   | `/api/dashboard`       | Renvoie les métriques du catalogue SQLite local.                   |
+| `GET`   | `/api/dashboard`       | Renvoie les métriques du catalogue SQLite local.                  |
 
 Les routes des films acceptent les paramètres `language`, `page` et `region`. Exemple :
 

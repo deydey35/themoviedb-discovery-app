@@ -52,10 +52,7 @@ function renderWidgets(state: DashboardState) {
       {summary.topRatedMovie === null ? (
         <TopRatedMovieWidget status="empty" />
       ) : (
-        <TopRatedMovieWidget
-          status="success"
-          movie={summary.topRatedMovie}
-        />
+        <TopRatedMovieWidget status="success" movie={summary.topRatedMovie} />
       )}
       <GenreCountWidget status="success" genreCount={summary.genreCount} />
       {summary.dominantGenre === null ? (
@@ -79,9 +76,7 @@ export default function DashboardPage() {
       try {
         const response = await fetch('/api/dashboard');
         if (!response.ok) {
-          throw new Error(
-            `Dashboard API returned status ${response.status}`,
-          );
+          throw new Error(`Dashboard API returned status ${response.status}`);
         }
 
         const summary: DashboardSummary = await response.json();

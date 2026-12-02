@@ -46,10 +46,14 @@ describe('NavBar', () => {
 
     // Assert: the dashboard is current while the other destinations are not.
     expect(
-      screen.getByRole('link', { name: 'Tableau de bord' }).getAttribute('aria-current'),
+      screen
+        .getByRole('link', { name: 'Tableau de bord' })
+        .getAttribute('aria-current'),
     ).toBe('page');
     expect(
-      screen.getByRole('link', { name: 'Films populaires' }).getAttribute('aria-current'),
+      screen
+        .getByRole('link', { name: 'Films populaires' })
+        .getAttribute('aria-current'),
     ).toBeNull();
   });
 
