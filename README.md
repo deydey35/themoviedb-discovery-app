@@ -52,7 +52,8 @@ Lancez Storybook pour explorer le widget « Films en base » et ses différents 
 npm run storybook
 ```
 
-Ouvrez [http://localhost:6006](http://localhost:6006). Pour générer une version statique, exécutez `npm run build-storybook` ; les fichiers sont créés dans `storybook-static`.
+Ouvrez [http://localhost:6006](http://localhost:6006). Pour générer une version statique, exécutez
+`npm run build-storybook` ; les fichiers sont créés dans `storybook-static`.
 
 ## Gestion des genres
 

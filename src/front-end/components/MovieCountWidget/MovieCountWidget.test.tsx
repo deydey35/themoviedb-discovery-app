@@ -22,9 +22,9 @@ describe('MovieCountWidget', () => {
       'Chargement des films...',
     );
     expect(
-      screen.getByRole('article', { name: 'Films en base' }).getAttribute(
-        'aria-busy',
-      ),
+      screen
+        .getByRole('article', { name: 'Films en base' })
+        .getAttribute('aria-busy'),
     ).toBe('true');
   });
 
